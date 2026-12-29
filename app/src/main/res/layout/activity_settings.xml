@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Вычисления" />
+
+            <RadioGroup
+                android:id="@+id/rgAngle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbDeg"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Градусы" />
+
+                <RadioButton
+                    android:id="@+id/rbRad"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Радианы" />
+
+                <RadioButton
+                    android:id="@+id/rbGrad"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Грады" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Точность: знаков после запятой"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etAccuracy"
+                style="@style/InputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:inputType="number"
+                android:maxLength="2"
+                android:singleLine="true" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Размер памяти: число выражений"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etMemoryLimit"
+                style="@style/InputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:inputType="number"
+                android:maxLength="4"
+                android:singleLine="true" />
+
+            <CheckBox
+                android:id="@+id/cbFixedPoint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Всегда с фиксированной точкой" />
+
+            <CheckBox
+                android:id="@+id/cbShowKeypad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Показывать экранную клавиатуру" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Константы инженерных расчётов" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Значения можно задавать числами или выражениями. Они используются во встроенных формулах и могут быть изменены."
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Плотность воды, кг/м³" android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <EditText android:id="@+id/etWaterDensity" style="@style/InputEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Теплоёмкость воды, кДж/(кг·°C)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <EditText android:id="@+id/etWaterHeat" style="@style/InputEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Массовая теплоёмкость воздуха, кДж/(кг·°C)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <EditText android:id="@+id/etAirHeat" style="@style/InputEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Объёмная теплоёмкость воздуха, кДж/(м³·°C)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <EditText android:id="@+id/etAirVolHeat" style="@style/InputEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Плотность материала труб, кг/м³" android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <EditText android:id="@+id/etMaterialDensity" style="@style/InputEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Характеристика шумомера (поправки через пробел)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <EditText android:id="@+id/etNoiseCharacteristic" style="@style/InputEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Системные и пользовательские константы" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="pi, g, e — системные константы. Ниже можно добавить собственные имена и значения. Значение может быть выражением."
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/constantsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical" />
+
+            <Button
+                android:id="@+id/btnAddConstant"
+                style="@style/SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="6dp"
+                android:text="Добавить константу" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Файл настроек НИК" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Файл .ini хранит настройки, константы и память калькулятора. При чтении поддерживаются файлы оригинального НИК в кодировке Windows-1251, при записи — тоже Windows-1251."
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnLoadIni"
+                    style="@style/SecondaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="Загрузить .ini" />
+
+                <Button
+                    android:id="@+id/btnSaveIni"
+                    style="@style/SecondaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="Сохранить .ini" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnDefaults"
+                style="@style/SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:text="Сбросить настройки по умолчанию" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSaveSettings"
+            style="@style/PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="14dp"
+            android:text="Сохранить настройки" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="20dp"
+            android:gravity="center"
+            android:text="Оригинальный НИК создан Владиславом Волковым · agrovodcom.ru/prog_nik.php"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>

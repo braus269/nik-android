@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">НИК — инженерный калькулятор</string>
+    <string name="action_formulas">Формулы</string>
+    <string name="action_memory">Память</string>
+    <string name="action_lists">Списки выражений</string>
+    <string name="action_settings">Настройки</string>
+    <string name="action_book">Справочник</string>
+    <string name="action_encyclopedia">Энциклопедия</string>
+    <string name="action_functions">Функции</string>
+    <string name="action_about">О программе</string>
+    <string name="action_help">Руководство</string>
+    <string name="action_file">Файл</string>
+    <string name="action_literature">Литература</string>
+</resources>

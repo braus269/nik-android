@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Данные ключа подписи берутся из keystore.properties, которого нет в хранилище.
+def keystoreFile = rootProject.file('keystore.properties')
+def keystoreData = new Properties()
+if (keystoreFile.exists()) {
+    keystoreFile.withInputStream { keystoreData.load(it) }
+}
+
+android {
+    namespace 'ru.nikcalc.android'
+    compileSdk 36
+
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            release {
+                storeFile rootProject.file(keystoreData['storeFile'])
+                storePassword keystoreData['storePassword']
+                keyAlias keystoreData['keyAlias']
+                keyPassword keystoreData['keyPassword']
+            }
+        }
+    }
+
+    defaultConfig {
+        applicationId 'ru.nikcalc.android'
+        minSdk 23
+        targetSdk 35
+        versionCode 2
+        versionName '1.0.1'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            if (keystoreFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+}
